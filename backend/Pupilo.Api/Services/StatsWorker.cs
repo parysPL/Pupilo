@@ -1,9 +1,11 @@
-﻿using Microsoft.Extensions.Options;
+﻿using Microsoft.AspNetCore.SignalR;
+using Microsoft.Extensions.Options;
+using Pupilo.Api.Hubs;
 using Pupilo.Api.Models;
 
 namespace Pupilo.Api.Services;
 
-public class StatsWorker(IServiceScopeFactory scopes, IOptions<DecayOptions> options, ILogger<StatsWorker> log) : BackgroundService
+public class StatsWorker(IServiceScopeFactory scopes, IHubContext<PetHub> hub, IOptions<DecayOptions> options, ILogger<StatsWorker> log) : BackgroundService
 {
     protected override async Task ExecuteAsync(CancellationToken ct)
     {
@@ -15,7 +17,8 @@ public class StatsWorker(IServiceScopeFactory scopes, IOptions<DecayOptions> opt
                 try
                 {
                     using var scope = scopes.CreateScope();
-                    await scope.ServiceProvider.GetRequiredService<PetStatsService>().TickAllAsync();
+                    foreach (var pet in await scope.ServiceProvider.GetRequiredService<PetStatsService>().TickAllAsync())
+                        await hub.Clients.Group(PetHub.Group(pet.Id)).SendAsync("PetUpdated", PetDto.From(pet), ct);
                 }
                 catch (Exception e) when (e is not OperationCanceledException)
                 {
