@@ -11,4 +11,17 @@ public class Pet
     public double Hygiene { get; set; } = 100;
     /// <summary>Czas UTC ostatniego naliczenia spadku; punkt odniesienia dla upływu czasu.</summary>
     public DateTime LastUpdatedAt { get; set; }
+
+    /// <summary>Nowa wartość = max(0, stara - tempo * upływ czasu). Zwraca false, gdy czas nie upłynął.</summary>
+    public bool ApplyDecay(DateTime nowUtc, DecayOptions o)
+    {
+        var hours = (nowUtc - LastUpdatedAt).TotalHours;
+        if (hours <= 0) return false; // zegar cofnięty lub brak upływu: nic nie liczymy
+        Hunger = Math.Max(0, Hunger - o.HungerPerHour * hours);
+        Energy = Math.Max(0, Energy - o.EnergyPerHour * hours);
+        Mood = Math.Max(0, Mood - o.MoodPerHour * hours);
+        Hygiene = Math.Max(0, Hygiene - o.HygienePerHour * hours);
+        LastUpdatedAt = nowUtc;
+        return true;
+    }
 }
