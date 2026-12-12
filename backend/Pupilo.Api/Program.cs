@@ -1,8 +1,5 @@
 using Microsoft.EntityFrameworkCore;
 using Pupilo.Api.Data;
-using Pupilo.Api.Hubs;
-using Pupilo.Api.Models;
-using Pupilo.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,11 +7,6 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 builder.Services.AddDbContext<PupiloDbContext>(o =>
     o.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
-builder.Services.AddSignalR();
-builder.Services.Configure<DecayOptions>(builder.Configuration.GetSection("Decay"));
-builder.Services.AddSingleton(TimeProvider.System);
-builder.Services.AddScoped<PetStatsService>();
-builder.Services.AddHostedService<StatsWorker>();
 builder.Services.AddCors(o => o.AddDefaultPolicy(p => p
     .WithOrigins(builder.Configuration.GetSection("Cors:Origins").Get<string[]>() ?? [])
     .AllowAnyHeader().AllowAnyMethod().AllowCredentials())); // credentials: needed by SignalR
@@ -31,7 +23,6 @@ app.UseHttpsRedirection();
 app.UseCors();
 app.UseAuthorization();
 app.MapControllers();
-app.MapHub<PetHub>("/hubs/pet");
 app.Run();
 
 public partial class Program;
