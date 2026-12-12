@@ -7,4 +7,5 @@ public class DecayOptions
     public double EnergyPerHour { get; set; } = 3;
     public double MoodPerHour { get; set; } = 4;
     public double HygienePerHour { get; set; } = 3;
+    public int TickSeconds { get; set; } = 10;
 }
