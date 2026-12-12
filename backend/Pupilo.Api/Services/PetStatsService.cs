@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.Options;
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using Pupilo.Api.Data;
 using Pupilo.Api.Models;
 
@@ -21,5 +22,14 @@ public class PetStatsService(PupiloDbContext db, IOptions<DecayOptions> options,
         if (pet is not null && pet.ApplyDecay(time.GetUtcNow().UtcDateTime, options.Value))
             await db.SaveChangesAsync();
         return pet;
+    }
+
+    /// <summary>Cykliczne naliczanie dla wszystkich pupili; zwraca te, które się zmieniły.</summary>
+    public async Task<List<Pet>> TickAllAsync()
+    {
+        var now = time.GetUtcNow().UtcDateTime;
+        var changed = (await db.Pets.ToListAsync()).Where(p => p.ApplyDecay(now, options.Value)).ToList();
+        if (changed.Count > 0) await db.SaveChangesAsync();
+        return changed;
     }
 }
