@@ -12,6 +12,7 @@ builder.Services.AddDbContext<PupiloDbContext>(o =>
 builder.Services.Configure<DecayOptions>(builder.Configuration.GetSection("Decay"));
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<PetStatsService>();
+builder.Services.AddHostedService<StatsWorker>();
 builder.Services.AddCors(o => o.AddDefaultPolicy(p => p
     .WithOrigins(builder.Configuration.GetSection("Cors:Origins").Get<string[]>() ?? [])
     .AllowAnyHeader().AllowAnyMethod().AllowCredentials())); // credentials: needed by SignalR
