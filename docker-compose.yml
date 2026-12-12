@@ -1,0 +1,12 @@
+# Lokalna baza deweloperska (hasło tylko do developmentu).
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: pupilo
+      POSTGRES_USER: pupilo
+      POSTGRES_PASSWORD: pupilo_dev
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+volumes:
+  pgdata:

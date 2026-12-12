@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Pupilo.Api.Tests/Pupilo.Api.Tests.csproj" />
+  <Project Path="Pupilo.Api/Pupilo.Api.csproj" />
+</Solution>
