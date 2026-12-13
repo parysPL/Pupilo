@@ -1,0 +1,91 @@
+:host {
+  display: block;
+  width: 12rem;
+}
+
+.variant-a {
+  --fur: #7fc8a9;
+}
+
+.variant-b {
+  --fur: #f2a65a;
+}
+
+.fur {
+  fill: var(--fur);
+  stroke: #2f3e46;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.belly {
+  fill: #fff;
+  opacity: 0.45;
+}
+
+.eye {
+  fill: #2f3e46;
+}
+
+.glint {
+  fill: #fff;
+}
+
+.line {
+  fill: none;
+  stroke: #2f3e46;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.drop {
+  fill: #6cb4ee;
+}
+
+.dirt {
+  fill: #7a5c3e;
+  opacity: 0.7;
+}
+
+.shadow {
+  fill: #000;
+  opacity: 0.12;
+}
+
+.zzz {
+  fill: #2f3e46;
+  font: bold 24px sans-serif;
+}
+
+.body {
+  transform-origin: 100px 182px;
+  animation: breathe 3s ease-in-out infinite;
+}
+
+.eyes {
+  transform-origin: 100px 98px;
+  animation: blink 4s infinite;
+}
+
+.tired .body {
+  animation-duration: 5s;
+}
+
+@keyframes breathe {
+  50% {
+    transform: scale(1.03, 0.96);
+  }
+}
+
+@keyframes blink {
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .body,
+  .eyes {
+    animation: none;
+  }
+}
