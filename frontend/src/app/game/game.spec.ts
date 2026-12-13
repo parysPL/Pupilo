@@ -6,7 +6,7 @@ import { Game } from './game';
 
 describe('Game', () => {
   beforeEach(() => {
-    localStorage.setItem('pupilo.pet', JSON.stringify({ id: '1', variant: 'b' }));
+    localStorage.setItem('pupilo.pet', JSON.stringify({ id: '1' }));
     TestBed.configureTestingModule({
       providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
     });

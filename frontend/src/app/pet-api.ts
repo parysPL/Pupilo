@@ -6,6 +6,7 @@ import { PetVariant } from './pet-sprite/pet-sprite';
 export interface PetDto {
   id: string;
   name: string;
+  variant: PetVariant;
   hunger: number;
   energy: number;
   mood: number;
@@ -14,7 +15,6 @@ export interface PetDto {
 
 export interface SavedPet {
   id: string;
-  variant: PetVariant;
 }
 
 const KEY = 'pupilo.pet';
@@ -24,15 +24,15 @@ export class PetApi {
   private readonly http = inject(HttpClient);
   private readonly url = `${environment.apiUrl}/api/pets`;
 
-  create(name: string) {
-    return this.http.post<PetDto>(this.url, { name });
+  create(name: string, variant: PetVariant) {
+    return this.http.post<PetDto>(this.url, { name, variant });
   }
 
   get(id: string) {
     return this.http.get<PetDto>(`${this.url}/${id}`);
   }
 
-  // shortcut: the pet and its look are remembered per browser; the look moves to the API in #57, the owner with login.
+  // shortcut: the pet id is remembered per browser; the owner comes with login.
   saved(): SavedPet | null {
     try {
       const pet = JSON.parse(localStorage.getItem(KEY) ?? 'null');
