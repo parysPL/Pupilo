@@ -1,0 +1,31 @@
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <label for="name">Imię pupila</label>
+  <input
+    id="name"
+    formControlName="name"
+    autocomplete="off"
+    [attr.aria-invalid]="form.controls.name.touched && form.controls.name.invalid"
+    aria-describedby="name-error"
+  />
+  <p id="name-error" class="error" role="alert">
+    @if (form.controls.name.touched && form.controls.name.invalid) {
+      Podaj imię (1-50 znaków).
+    }
+  </p>
+
+  <fieldset>
+    <legend>Wygląd</legend>
+    @for (v of variants; track v.value) {
+      <label class="variant">
+        <input type="radio" formControlName="variant" [value]="v.value" />
+        <app-pet-sprite [variant]="v.value" />
+        {{ v.label }}
+      </label>
+    }
+  </fieldset>
+
+  @if (failed()) {
+    <p class="error" role="alert">Nie udało się zapisać pupila. Spróbuj ponownie.</p>
+  }
+  <button type="submit" [disabled]="saving()">Zaczynamy</button>
+</form>

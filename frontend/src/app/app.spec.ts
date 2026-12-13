@@ -1,18 +1,17 @@
-import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
-import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { App } from './app';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
+import { routes } from './app.routes';
 
-describe('App', () => {
-  it('shows API status from /api/health', () => {
-    TestBed.configureTestingModule({
-      imports: [App],
-      providers: [provideHttpClient(), provideHttpClientTesting()],
-    });
-    const fixture = TestBed.createComponent(App);
-    fixture.detectChanges();
-    TestBed.inject(HttpTestingController).expectOne(r => r.url.endsWith('/api/health')).flush({ status: 'ok' });
-    fixture.detectChanges();
-    expect((fixture.nativeElement as HTMLElement).textContent).toContain('API: ok');
+describe('routes', () => {
+  beforeEach(() => {
+    TestBed.configureTestingModule({ providers: [provideRouter(routes), provideHttpClient()] });
+  });
+
+  it('sends a new player from /game to pet creation', async () => {
+    localStorage.clear();
+    const harness = await RouterTestingHarness.create('/game');
+    expect(harness.routeNativeElement!.textContent).toContain('Imię pupila');
   });
 });
