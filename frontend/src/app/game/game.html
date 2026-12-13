@@ -1,6 +1,17 @@
 @if (pet(); as p) {
   <h2>{{ p.name }}</h2>
-  <app-pet-sprite [variant]="p.variant" />
+  <app-pet-sprite [variant]="p.variant" [state]="state(p)" />
+  <p>Stan: {{ labels[state(p)] }}</p>
+  <ul class="stats">
+    @for (s of stats; track s.key) {
+      <li>
+        <label [for]="s.key">{{ s.label }}</label>
+        <!-- low = high: the native meter turns red below the threshold, green above it. -->
+        <meter [id]="s.key" min="0" max="100" [low]="low" [high]="low" optimum="100" [value]="p[s.key]"></meter>
+        <span>{{ p[s.key].toFixed(0) }}% @if (p[s.key] < low) {<strong>(!) nisko</strong>}</span>
+      </li>
+    }
+  </ul>
 } @else if (failed()) {
   <p role="alert">Brak połączenia z serwerem. Odśwież stronę, aby spróbować ponownie.</p>
 } @else {

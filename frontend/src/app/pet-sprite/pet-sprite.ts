@@ -3,7 +3,7 @@ import { Component, input } from '@angular/core';
 export type PetVariant = 'a' | 'b';
 export type PetState = 'happy' | 'hungry' | 'tired' | 'sad' | 'dirty';
 
-const STATE_LABELS: Record<PetState, string> = {
+export const STATE_LABELS: Record<PetState, string> = {
   happy: 'zadowolony',
   hungry: 'głodny',
   tired: 'śpiący',
