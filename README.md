@@ -5,8 +5,8 @@ Przeglądarkowa gra typu Pou: wirtualny pupil, którego statystyki (głód, ener
 **Stos:** Angular (SPA) + ASP.NET Core Web API + EF Core + PostgreSQL, SignalR do przesyłania zmian na żywo.
 
 ## Struktura
-- ackend/ - API (ASP.NET Core, .NET 10) i testy
-- rontend/ - aplikacja Angular
+- Backend/ - API (ASP.NET Core, .NET 10) i testy
+- Frontend/ - aplikacja Angular
 - docs/ - [backlog](docs/backlog.md), [SCRUM](docs/scrum.md), [makiety](docs/mockups.md)
 
 ## Uruchomienie
