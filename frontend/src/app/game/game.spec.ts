@@ -7,7 +7,7 @@ import { Game } from './game';
 import { PET_HUB } from './pet-hub';
 
 describe('Game', () => {
-  const pet = { id: '1', name: 'Burek', hunger: 62, energy: 41, mood: 75, hygiene: 28 };
+  const pet = { id: '1', name: 'Burek', variant: 'a' as const, hunger: 62, energy: 41, mood: 75, hygiene: 28 };
   let push: (p: typeof pet) => void;
   let reconnecting: () => void;
   let reconnected: () => void;
@@ -28,7 +28,7 @@ describe('Game', () => {
   }
 
   beforeEach(() => {
-    localStorage.setItem('pupilo.pet', JSON.stringify({ id: '1', variant: 'b' }));
+    localStorage.setItem('pupilo.pet', JSON.stringify({ id: '1' }));
     hub = fakeHub();
     TestBed.configureTestingModule({
       providers: [

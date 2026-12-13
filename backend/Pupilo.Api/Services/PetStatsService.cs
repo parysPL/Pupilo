@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using Pupilo.Api.Data;
 using Pupilo.Api.Models;
@@ -7,9 +7,9 @@ namespace Pupilo.Api.Services;
 
 public class PetStatsService(PupiloDbContext db, IOptions<DecayOptions> options, TimeProvider time)
 {
-    public async Task<Pet> CreateAsync(string name)
+    public async Task<Pet> CreateAsync(string name, string variant = "a")
     {
-        var pet = new Pet { Name = name, LastUpdatedAt = time.GetUtcNow().UtcDateTime };
+        var pet = new Pet { Name = name, Variant = variant, LastUpdatedAt = time.GetUtcNow().UtcDateTime };
         db.Pets.Add(pet);
         await db.SaveChangesAsync();
         return pet;

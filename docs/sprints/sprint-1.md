@@ -1,11 +1,11 @@
-﻿# Sprint 1: Pupil i statystyki (30.11 - 13.12.2026)
+# Sprint 1: Pupil i statystyki (30.11 - 13.12.2026)
 
 **Cel sprintu:** pupil z czterema statystykami spadającymi w czasie rzeczywistym (liczonymi po stronie serwera) i widok odświeżany na żywo przez SignalR.
 
 ## Kontrakt API dla frontendu
-- `POST /api/pets` `{ "name": "Burek" }` -> `201` + `PetDto`; pusta lub zbyt długa (>50) nazwa -> `400`.
+- `POST /api/pets` `{ "name": "Burek", "variant": "a" }` -> `201` + `PetDto`; pusta lub zbyt długa (>50) nazwa albo wygląd inny niż `a`/`b` -> `400`; brak `variant` oznacza `a`.
 - `GET /api/pets/{id}` -> `200` + `PetDto` (stan doliczony do chwili zapytania) lub `404`.
-- `PetDto { id, name, hunger, energy, mood, hygiene }`, wartości 0-100 (100 = potrzeba w pełni zaspokojona), zaokrąglone do 0,1.
+- `PetDto { id, name, variant, hunger, energy, mood, hygiene }`, wartości 0-100 (100 = potrzeba w pełni zaspokojona), zaokrąglone do 0,1.
 - SignalR: hub `/hubs/pet`. Po połączeniu klient wywołuje `Subscribe(petId)` i dostaje zdarzenie `PetUpdated` z `PetDto` po każdym ticku serwera.
 
 ## Zasady naliczania

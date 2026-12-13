@@ -48,6 +48,11 @@ namespace Pupilo.Api.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)");
 
+                    b.Property<string>("Variant")
+                        .IsRequired()
+                        .HasMaxLength(1)
+                        .HasColumnType("character varying(1)");
+
                     b.HasKey("Id");
 
                     b.ToTable("Pets");

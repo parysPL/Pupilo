@@ -7,6 +7,9 @@ public class PupiloDbContext(DbContextOptions<PupiloDbContext> options) : DbCont
 {
     public DbSet<Pet> Pets => Set<Pet>();
 
-    protected override void OnModelCreating(ModelBuilder b) =>
+    protected override void OnModelCreating(ModelBuilder b)
+    {
         b.Entity<Pet>().Property(p => p.Name).HasMaxLength(50);
+        b.Entity<Pet>().Property(p => p.Variant).HasMaxLength(1);
+    }
 }
