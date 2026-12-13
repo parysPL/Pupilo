@@ -13,7 +13,10 @@ public class PetsController(PetStatsService pets) : ControllerBase
     {
         var name = req.Name?.Trim();
         if (string.IsNullOrEmpty(name) || name.Length > 50)
-            return BadRequest("Imię jest wymagane (1-50 znaków).");
+        {
+            ModelState.AddModelError("name", "Imię jest wymagane (1-50 znaków).");
+            return ValidationProblem(ModelState);
+        }
         var pet = await pets.CreateAsync(name);
         return CreatedAtAction(nameof(Get), new { id = pet.Id }, PetDto.From(pet));
     }

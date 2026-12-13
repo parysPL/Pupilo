@@ -10,6 +10,7 @@ public class StatsWorker(IServiceScopeFactory scopes, IHubContext<PetHub> hub, I
     protected override async Task ExecuteAsync(CancellationToken ct)
     {
         using var timer = new PeriodicTimer(TimeSpan.FromSeconds(options.Value.TickSeconds));
+        log.LogInformation("Stats worker started, tick every {TickSeconds} s", options.Value.TickSeconds);
         try
         {
             while (await timer.WaitForNextTickAsync(ct))
@@ -27,5 +28,9 @@ public class StatsWorker(IServiceScopeFactory scopes, IHubContext<PetHub> hub, I
             }
         }
         catch (OperationCanceledException) { /* shutdown */ }
+        finally
+        {
+            log.LogInformation("Stats worker stopped");
+        }
     }
 }
