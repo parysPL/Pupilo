@@ -1,5 +1,8 @@
 @if (pet(); as p) {
   <h2>{{ p.name }}</h2>
+  @if (!live()) {
+    <p role="status">Brak połączenia na żywo, łączę ponownie…</p>
+  }
   <app-pet-sprite [variant]="p.variant" [state]="state(p)" />
   <p>Stan: {{ labels[state(p)] }}</p>
   <ul class="stats">
