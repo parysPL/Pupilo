@@ -34,9 +34,9 @@ describe('CreatePet', () => {
     const navigate = spyOn(TestBed.inject(Router), 'navigate');
     render('  Burek ');
     const req = TestBed.inject(HttpTestingController).expectOne((r) => r.url.endsWith('/api/pets'));
-    expect(req.request.body).toEqual({ name: 'Burek' });
+    expect(req.request.body).toEqual({ name: 'Burek', variant: 'a' });
     req.flush({ id: '1', name: 'Burek' });
-    expect(JSON.parse(localStorage.getItem('pupilo.pet')!)).toEqual({ id: '1', variant: 'a' });
+    expect(JSON.parse(localStorage.getItem('pupilo.pet')!)).toEqual({ id: '1' });
     expect(navigate).toHaveBeenCalledWith(['/game']);
   });
 });

@@ -34,9 +34,9 @@ export class CreatePet {
     const { name, variant } = this.form.getRawValue();
     this.saving.set(true);
     this.failed.set(false);
-    this.api.create(name.trim()).subscribe({
+    this.api.create(name.trim(), variant).subscribe({
       next: (pet) => {
-        this.api.save({ id: pet.id, variant });
+        this.api.save({ id: pet.id });
         this.router.navigate(['/game']);
       },
       error: () => {

@@ -1,6 +1,6 @@
 @if (pet(); as p) {
   <h2>{{ p.name }}</h2>
-  <app-pet-sprite [variant]="saved.variant" [state]="state(p)" />
+  <app-pet-sprite [variant]="p.variant" [state]="state(p)" />
   <p>Stan: {{ labels[state(p)] }}</p>
   <ul class="stats">
     @for (s of stats; track s.key) {

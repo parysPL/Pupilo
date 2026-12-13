@@ -5,6 +5,8 @@ public class Pet
 {
     public Guid Id { get; set; } = Guid.NewGuid();
     public required string Name { get; set; }
+    /// <summary>Wygląd wybrany przy tworzeniu: "a" lub "b".</summary>
+    public string Variant { get; set; } = "a";
     public double Hunger { get; set; } = 100;
     public double Energy { get; set; } = 100;
     public double Mood { get; set; } = 100;

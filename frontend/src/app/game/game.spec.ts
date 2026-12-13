@@ -6,7 +6,7 @@ import { Game } from './game';
 
 describe('Game', () => {
   beforeEach(() => {
-    localStorage.setItem('pupilo.pet', JSON.stringify({ id: '1', variant: 'b' }));
+    localStorage.setItem('pupilo.pet', JSON.stringify({ id: '1' }));
     TestBed.configureTestingModule({
       providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
     });
@@ -35,7 +35,7 @@ describe('Game', () => {
     const fixture = TestBed.createComponent(Game);
     TestBed.inject(HttpTestingController)
       .expectOne((r) => r.url.endsWith('/api/pets/1'))
-      .flush({ id: '1', name: 'Burek', hunger: 62, energy: 41, mood: 75, hygiene: 28 });
+      .flush({ id: '1', name: 'Burek', variant: 'a' as const, hunger: 62, energy: 41, mood: 75, hygiene: 28 });
     fixture.detectChanges();
     const el = fixture.nativeElement as HTMLElement;
     expect([...el.querySelectorAll('meter')].map((m) => m.value)).toEqual([62, 41, 75, 28]);

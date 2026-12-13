@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using Pupilo.Api.Models;
 using Pupilo.Api.Services;
 
@@ -17,7 +17,13 @@ public class PetsController(PetStatsService pets) : ControllerBase
             ModelState.AddModelError("name", "Imię jest wymagane (1-50 znaków).");
             return ValidationProblem(ModelState);
         }
-        var pet = await pets.CreateAsync(name);
+        var variant = req.Variant ?? "a";
+        if (variant is not ("a" or "b"))
+        {
+            ModelState.AddModelError("variant", "Wygląd to 'a' lub 'b'.");
+            return ValidationProblem(ModelState);
+        }
+        var pet = await pets.CreateAsync(name, variant);
         return CreatedAtAction(nameof(Get), new { id = pet.Id }, PetDto.From(pet));
     }
 
