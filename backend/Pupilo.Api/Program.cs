@@ -9,6 +9,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddSignalR();
 builder.Services.AddOpenApi();
+builder.Services.AddProblemDetails();
 builder.Services.AddDbContext<PupiloDbContext>(o =>
     o.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
 builder.Services.Configure<DecayOptions>(builder.Configuration.GetSection("Decay"));
@@ -27,8 +28,12 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI(o => o.SwaggerEndpoint("/openapi/v1.json", "Pupilo API v1"));
 }
 
-app.UseHttpsRedirection();
+// CORS goes first, otherwise the browser hides error bodies from the SPA.
 app.UseCors();
+// Every error response (unhandled exception, empty 4xx/5xx) is application/problem+json.
+app.UseExceptionHandler();
+app.UseStatusCodePages();
+app.UseHttpsRedirection();
 app.UseAuthorization();
 app.MapControllers();
 app.MapHub<PetHub>("/hubs/pet");
