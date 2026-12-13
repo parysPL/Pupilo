@@ -1,0 +1,51 @@
+<!-- Własne grafiki projektu, źródło i licencja: docs/graphics.md -->
+<svg viewBox="0 0 200 200" role="img" [attr.aria-label]="'Pupil: ' + labels[state()]" [class]="'variant-' + variant() + ' ' + state()">
+  <ellipse class="shadow" cx="100" cy="184" rx="62" ry="8" />
+  <g class="body">
+    @if (variant() === 'a') {
+      <path class="fur extra" d="M96 42 Q88 14 116 16 Q104 24 108 42 Z" />
+      <path class="fur" d="M100 36 C150 36 174 80 174 124 C174 164 142 182 100 182 C58 182 26 164 26 124 C26 80 50 36 100 36 Z" />
+    } @else {
+      <path class="fur extra" d="M40 82 L44 18 L92 52 Z M160 82 L156 18 L108 52 Z" />
+      <ellipse class="fur" cx="100" cy="114" rx="72" ry="68" />
+    }
+    <ellipse class="belly" cx="100" cy="148" rx="40" ry="26" />
+
+    <g class="eyes">
+      @if (state() === 'tired') {
+        <path class="line" d="M62 100 H86 M114 100 H138" />
+      } @else {
+        <circle class="eye" cx="74" cy="98" r="9" />
+        <circle class="eye" cx="126" cy="98" r="9" />
+        <circle class="glint" cx="77" cy="95" r="3" />
+        <circle class="glint" cx="129" cy="95" r="3" />
+      }
+    </g>
+
+    @switch (state()) {
+      @case ('happy') {
+        <path class="line" d="M80 120 Q100 142 120 120" />
+      }
+      @case ('hungry') {
+        <ellipse class="eye" cx="100" cy="128" rx="11" ry="13" />
+        <path class="drop" d="M118 130 q9 14 0 18 q-9 -4 0 -18 Z" />
+      }
+      @case ('tired') {
+        <path class="line" d="M88 128 H112" />
+        <text class="zzz" x="152" y="44">Zz</text>
+      }
+      @case ('sad') {
+        <path class="line" d="M82 134 Q100 116 118 134" />
+        <path class="drop" d="M70 110 q9 14 0 18 q-9 -4 0 -18 Z" />
+      }
+      @case ('dirty') {
+        <path class="line" d="M82 126 q9 8 18 0 q9 -8 18 0" />
+        <g class="dirt">
+          <circle cx="54" cy="130" r="8" />
+          <circle cx="146" cy="82" r="6" />
+          <circle cx="132" cy="156" r="10" />
+        </g>
+      }
+    }
+  </g>
+</svg>
