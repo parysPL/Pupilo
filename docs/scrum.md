@@ -1,8 +1,15 @@
 # SCRUM w projekcie Pupilo
 
 ## Role
-- **Product Owner** i **Scrum Master** rotują co sprint. Pozostali są zespołem deweloperskim.
-- Rotacja: Sprint 1 PO: KropaPL, SM: parysPL; Sprint 2 odwrotnie; Sprint 3 jak Sprint 1. (Zespół może to zmienić na planningu.)
+| Rola | Osoba | Odpowiada za |
+|---|---|---|
+| Product Owner | d3f1n173lycp7n3m0 | Product Backlog, priorytety, kryteria akceptacji, odbiór inkrementu |
+| Scrum Master | czainska | wydarzenia SCRUM, notatki z review i retrospektywy, tablica, usuwanie przeszkód |
+| Developer | parysPL | ścieżka: rdzeń |
+| Developer | KropaPL | ścieżka: UI |
+
+Rotacja ról PO i SM: do ustalenia przez zespół na planningu.
+Code review robią developerzy sobie nawzajem.
 
 ## Wydarzenia
 | Wydarzenie | Częstotliwość | Wynik |
@@ -24,7 +31,7 @@ Wagi to Story Points w etykietach `SP-n`; ścieżki pracy to etykiety `ścieżka
 
 ## Definition of Done
 - Kryteria akceptacji z issue spełnione.
-- Kod w PR scalonym do `main` po review drugiej osoby i zielonym CI.
+- Kod w PR scalonym do `main` po code review drugiego developera. Testy uruchomione lokalnie (workflow CI jest obecnie wyłączony).
 - Testy dla nowej logiki (spadek statystyk, akcje, auth, zakupy).
 - Brak znanych błędów krytycznych; README/docs zaktualizowane, jeśli zmienia się uruchomienie.
 
