@@ -1,0 +1,8 @@
+@if (pet(); as p) {
+  <h2>{{ p.name }}</h2>
+  <app-pet-sprite [variant]="saved.variant" />
+} @else if (failed()) {
+  <p role="alert">Brak połączenia z serwerem. Odśwież stronę, aby spróbować ponownie.</p>
+} @else {
+  <p>Wczytywanie…</p>
+}
