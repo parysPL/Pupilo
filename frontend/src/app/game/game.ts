@@ -1,12 +1,14 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { PetApi, PetDto } from '../pet-api';
-import { PetSprite } from '../pet-sprite/pet-sprite';
+import { PetSprite, STATE_LABELS } from '../pet-sprite/pet-sprite';
+import { LOW, STATS, petState } from './pet-stats';
 
 @Component({
   selector: 'app-game',
   imports: [PetSprite],
   templateUrl: './game.html',
+  styleUrl: './game.scss',
 })
 export class Game {
   private readonly api = inject(PetApi);
@@ -15,6 +17,10 @@ export class Game {
   protected readonly saved = this.api.saved()!; // the route guard guarantees it
   protected readonly pet = signal<PetDto | null>(null);
   protected readonly failed = signal(false);
+  protected readonly stats = STATS;
+  protected readonly low = LOW;
+  protected readonly state = petState;
+  protected readonly labels = STATE_LABELS;
 
   constructor() {
     this.api.get(this.saved.id).subscribe({
